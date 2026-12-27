@@ -1,0 +1,56 @@
+@import 'tailwindcss';
+@import '@fontsource/dela-gothic-one/latin-400.css';
+@import '@fontsource-variable/onest';
+
+@theme {
+  --font-display: 'Dela Gothic One', 'Arial Black', sans-serif;
+  --font-sans: 'Onest Variable', system-ui, sans-serif;
+  --color-cream: #fff3e0;
+  --color-roast: #3a1607;
+}
+
+:root { color-scheme: light; }
+html { scroll-behavior: smooth; background: var(--color-cream); }
+body { font-family: var(--font-sans); color: var(--color-roast); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
+/* --- Hero: --g is the glass height, everything on the stage scales from it --- */
+.hero { --g: clamp(230px, calc((100svh - 410px) / 1.06), 100vw); background: radial-gradient(75% 60% at 50% 42%, var(--bg1), var(--bg2) 75%, var(--edge) 100%); color: var(--ink); }
+.hero-foot { background: linear-gradient(to bottom, transparent, var(--edge)); }
+.stage { height: calc(var(--g) * 1.06); touch-action: pan-y; }
+.layer { position: absolute; will-change: transform; }
+
+.word { font-family: var(--font-display); line-height: 1; white-space: nowrap; font-size: calc(102vw / var(--len)); transform: scaleY(1.35); }
+.word-back { color: var(--side); text-shadow: 1px 1px var(--side), 2px 2px var(--side), 3px 3px var(--side), 4px 4px var(--side), 5px 5px var(--side), 6px 6px var(--side), 14px 18px 26px rgb(0 0 0 / .22); }
+.word-front { position: absolute; inset: 0; background: linear-gradient(var(--word1), var(--word2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* The two halves overlap a little, so no seam shows where the ring is cut */
+.splash { width: calc(var(--g) * 1.02); aspect-ratio: 1086 / 724; }
+.splash-back { -webkit-mask-image: linear-gradient(#000 50%, transparent 52%); mask-image: linear-gradient(#000 50%, transparent 52%); }
+.splash-front { -webkit-mask-image: linear-gradient(transparent 45%, #000 48%); mask-image: linear-gradient(transparent 45%, #000 48%); }
+
+@media (min-width: 900px) {
+  .hero { --g: min(76svh, 50vw); }
+  .stage { height: 100%; }
+  .word { font-size: calc(92vw / var(--len)); }
+}
+
+/* --- Menu --- */
+.cards { scrollbar-width: none; scroll-snap-type: x mandatory; }
+.cards::-webkit-scrollbar { display: none; }
+
+/* --- Bag drawer --- */
+.bag { margin: 0 0 0 auto; height: 100dvh; max-height: none; width: min(440px, 100vw); max-width: none; translate: 100% 0; transition: translate .45s cubic-bezier(.2,.8,.2,1), overlay .45s allow-discrete, display .45s allow-discrete; }
+.bag[open] { translate: 0 0; }
+.bag::backdrop { background: rgb(40 14 3 / 0); transition: background .45s, overlay .45s allow-discrete, display .45s allow-discrete; }
+.bag[open]::backdrop { background: rgb(40 14 3 / .55); }
+@starting-style {
+  .bag[open] { translate: 100% 0; }
+  .bag[open]::backdrop { background: rgb(40 14 3 / 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
