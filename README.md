@@ -90,7 +90,8 @@ src/components/
   Menu.jsx               "Pick your glass" cards
   Bag.jsx                bag drawer
   Stepper.jsx            - 1 + button
-public/images/           site mein lagi transparent images
+public/images/           site mein lagi images aur logo (logo.webp)
+public/favicon.*         browser tab ka icon
 ```
 
 ## Kya kahan badlein

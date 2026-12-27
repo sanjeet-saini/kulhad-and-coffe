@@ -15,6 +15,7 @@ export default function App() {
 function Loader({ part }) {
   return (
     <div className="grid min-h-svh place-content-center justify-items-center gap-5 bg-[#7a3a1a] text-cream">
+      <img src={img('logo')} alt="" className="size-32" />
       <p className="font-display text-3xl">{BRAND}</p>
       <div className="h-2.5 w-56 overflow-hidden rounded-full bg-black/25" role="progressbar" aria-label="Loading" aria-valuenow={Math.round(part * 100)}>
         <div className="h-full origin-left bg-[#ffd9a3] transition-transform" style={{ transform: `scaleX(${part})` }} />
@@ -77,7 +78,10 @@ function Shop() {
     <>
       <header style={themeVars(flavour.theme)} className={`fixed inset-x-0 top-0 z-40 transition-colors ${past ? 'bg-cream text-roast shadow-sm shadow-roast/10' : 'text-(--ink)'}`}>
         <div className="mx-auto flex h-18 max-w-[1560px] items-center justify-between px-5 min-[900px]:px-10">
-          <a href="#coffees" className="font-display text-lg min-[900px]:text-xl">{BRAND}</a>
+          <a href="#coffees" className="flex items-center gap-2.5 font-display text-lg min-[900px]:text-xl">
+            <img src={img('logo')} alt="" className="size-12 min-[900px]:size-14" />
+            {BRAND}
+          </a>
           <nav className="hidden gap-8 font-semibold min-[600px]:flex">
             {[['#coffees', 'Coffees', !past], ['#menu', 'Menu', past]].map(([href, text, on]) => (
               <a key={href} href={href} className={`border-b-2 py-2 ${on ? 'border-current' : 'border-transparent'}`}>{text}</a>
